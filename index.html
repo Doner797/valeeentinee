@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Святого Валентина, Маришка💖!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0.7;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .header .subtitle {
+            font-size: 1.5em;
+            color: #ffe6f0;
+            font-style: italic;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            color: #c73866;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card h2::after {
+            content: '💖';
+            display: block;
+            font-size: 0.6em;
+            margin-top: 10px;
+        }
+
+        .card p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-item .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-item .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .qualities {
+            list-style: none;
+            padding: 0;
+        }
+
+        .qualities li {
+            background: linear-gradient(90deg, #ffeef8, #fff);
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-left: 5px solid #f5576c;
+            border-radius: 5px;
+            font-size: 1.1em;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .qualities li:hover {
+            background: linear-gradient(90deg, #ffd6ec, #fff);
+            transform: translateX(10px);
+        }
+
+        .qualities li::before {
+            content: '🎮 ';
+            margin-right: 10px;
+        }
+        .love-button {
+            display: block;
+            margin: 40px auto;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            color: white;
+            background: linear-gradient(135deg, #f5576c, #c73866);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(199, 56, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .love-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(199, 56, 102, 0.6);
+        }
+        .final-message {
+            text-align: center;
+            color: white;
+            font-size: 1.8em;
+            margin-top: 40px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 2s ease;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .card p {
+                font-size: 1em;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>С Днём Святого Валентина!</h1>
+            <div class="subtitle">Лучшему тимейту 💕</div>
+        </div>
+        <div class="card">
+            <h2>Ты — мое самое ценное сокровище</h2>
+            <p>
+                В этот особенный день я хочу сказать тебе, как ты важна для меня. Ты не просто девушка ты моя радость и мое счастье. Каждый момент с тобой — 
+                это маленькое чудо, каждый твой успокаивает меня, а твоя улыбка способна любую грусть.
+            </p>
+            <p>
+                Ты невероятно красива, умна, талантлива и удивительна. Твоя доброта и забота делают мир вокруг ярче, 
+                а твое присутствие в моей жизни — это лучшее, что со мной когда-либо случалось. Я благодарен судьбе 
+                за каждый день, который мы проводим вместе.
+            </p>
+            <p>
+                Ты — моя самая лучшая подруга моя поддержка во всем. С тобой я чувствую себя способным на любые 
+                свершения, и знаю, что вместе мы можем преодолеть любые препятствия. Я люблю тебя больше, чем слова 
+                могут выразить, и с каждым днем эта любовь только крепнет.
+            </p>
+        </div>
+        <div class="card">
+            <h2>Лучший тимейт в мире</h2>
+            <p>
+                Но ты не только моя любимая — ты еще и лучший тимейт, с которым мне доводилось играть! 
+                Совместные матчи с тобой — это не просто развлечение, это самое лучшее времяпровождение, 
+                наполненное смехом и незабываемыми моментами.
+            </p>
+            
+            <ul class="qualities">
+                <li><strong>Потрясающий игровой скилл</strong> — Твоя реакция, стратегическое мышление и способность принимать верные решения когда ты играешь на ангеле поражают</li>
+                <li><strong>Идеальная коммуникация</strong> — Ты всегда на связи, даешь четкие каллы и понимаешь меня с полуслова. С тобой играть одно удовольствие</li>
+                <li><strong>Позитивный настрой</strong> — Даже когда мы проигрываем, ты не теряешь оптимизма и поднимаешь настроение всей команде</li>
+                <li><strong>Преданность команде</strong> — Ты никогда не бросаешь игру, всегда готова помочь и поддержать</li>
+                <li><strong>Обучаемость</strong> — Ты постоянно совершенствуешь свои навыки</li>
+                <li><strong>Клатчовая королева</strong> — В самых напряженных ситуациях ты конечно не всегда спокойна но из за твоих правильных действий мы часто побеждаем</li>
+                <li><strong>Лучший саппорт</strong> — Ты прикрываешь мне спину, хилишь в нужный момент и всегда знаешь, когда нужна помощь</li>
+            </ul>
+
+            <p style="margin-top: 30px;">
+                С тобой каждая игра превращается в увлекательное путешествие. Мы покоряем рейтинговые лестницы, 
+                побеждаем в сложнейших битвах и создаем легендарные моменты, которые запомнятся навсегда. 
+                Ты не просто хороший игрок — ты тот человек, с которым побеждать вдвойне приятнее!
+            </p>
+        </div>
+        <div class="card">
+            <h2>Наша командная статистика</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value">∞</span>
+                    <span class="stat-label">Счастливых моментов вместе</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Синхронизация душ</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">MVP</span>
+                    <span class="stat-label">Всегда в моей жизни</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">♾️</span>
+                    <span class="stat-label">Уровень моей симпатии</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Обещания -->
+        <div class="card">
+            <h2>Мои обещания тебе</h2>
+            <p>
+                В этот День святого Валентина я обещаю тебе:
+            </p>
+            <p>
+                ❤️ Поддерживать во всех твоих начинаниях и мечтах<br>
+                ❤️ Быть рядом и в радости, и в печали<br>
+                ❤️ Дарить тебе счастье, заботу и нежность<br>
+                ❤️ Всегда быть твоим надежным тимейтом в игре и в жизни<br>
+                ❤️ Ценить каждое мгновение, проведенное вместе<br>
+            </p>
+        </div>
+
+        <!-- Кнопка -->
+        <button class="love-button" onclick="showLove()">Нажми на мое сердце ❤️</button>
+
+        <!-- Финальное сообщение -->
+        <div class="final-message" id="finalMessage">
+            С Днём Святого Валентина, Маришка 💕
+        </div>
+    </div>
+
+    <script>
+        // Создание падающих сердечек
+        function createHeart() {
+            const heartsContainer = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        function showLove() {
+            const finalMessage = document.getElementById('finalMessage');
+            finalMessage.style.display = 'block';
+            
+            // Создаем взрыв сердечек
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+            confetti();
+        }
+
+        function confetti() {
+            const colors = ['#ff6b9d', '#c73866', '#f093fb', '#667eea', '#764ba2'];
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '1';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                document.body.appendChild(confetti);
+
+                const fall = confetti.animate([
+                    { 
+                        transform: 'translateY(0) rotate(0deg)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(${window.innerHeight + 10}px) rotate(${Math.random() * 360}deg)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                fall.onfinish = () => confetti.remove();
+            }
+        }
+
+        const cards = document.querySelectorAll('.card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
